@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3RD ICE TRADING</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="topbar" id="topNavbar" style="display: none;">
+    <div class="topbar-inner">
+      <div class="brand" id="brandHomeLink">3RD ICE TRADING</div>
+
+      <nav class="nav-tabs" aria-label="Primary">
+        <button class="nav-btn active" data-route="home" type="button">HOME</button>
+        <button class="nav-btn" data-route="audit" type="button">AUDIT</button>
+        <button class="nav-btn" data-route="history" type="button">HISTORY</button>
+        <button class="nav-btn" data-route="inventory" type="button">INVENTORY</button>
+      </nav>
+
+      <button class="signout-btn" id="logoutBtn" type="button">SIGN OUT</button>
+    </div>
+  </header>
+
+  <section class="view active" id="view-login">
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h1 class="auth-title">3RD ICE TRADING</h1>
+
+        <div class="field">
+          <label for="loginUsername">Username</label>
+          <input class="input-box" id="loginUsername" type="text" value="">
+        </div>
+
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input class="input-box" id="loginPassword" type="password" value="">
+        </div>
+
+        <div class="forgot-row">
+          <button class="text-link" id="forgotLinkBtn" type="button">Forgot Password?</button>
+        </div>
+
+        <button class="btn-blue btn-full" id="loginSubmitBtn" type="button">LOGIN</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-forgot">
+    <div class="auth-wrap">
+      <div class="auth-box">
+        <h1 class="auth-title">FORGOT PASSWORD</h1>
+
+        <div class="field">
+          <label for="recoveryInput">Email or Username</label>
+          <input class="input-box" id="recoveryInput" type="text" placeholder="Enter email or username">
+        </div>
+
+        <div class="auth-actions">
+          <button class="btn-blue btn-full" id="sendResetBtn" type="button">SEND RESET LINK</button>
+          <button class="btn-outline btn-full" id="backToLoginBtn" type="button">BACK TO LOGIN</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-home">
+    <div class="page-wrap">
+      <div class="filter-bar" id="periodTabs">
+        <button class="filter-btn active" data-period="TODAY" type="button">TODAY</button>
+        <button class="filter-btn" data-period="WEEKLY" type="button">WEEKLY</button>
+        <button class="filter-btn" data-period="MONTHLY" type="button">MONTHLY</button>
+        <button class="filter-btn" data-period="YEARLY" type="button">YEARLY</button>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">PROFIT</div>
+          <div class="stat-value" id="homeProfitDisplay">₱19,930.00</div>
+        </div>
+
+        <div class="stat-box expense">
+          <div class="stat-label">EXPENSES</div>
+          <div class="stat-value" id="homeExpenseDisplay">₱2,150.00</div>
+        </div>
+      </div>
+
+      <button class="btn-blue" id="openNewOrderBtn" type="button">LOG NEW ORDER</button>
+    </div>
+  </section>
+
+  <section class="view" id="view-order">
+    <div class="page-wrap">
+      <div class="order-box">
+        <div class="form-card">
+          <div class="section-head">
+            <span>new order</span>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="orderQuantity">Quantity (Blocks)</label>
+              <input class="input-box" id="orderQuantity" type="number" min="1" placeholder="0" value="">
+            </div>
+
+            <div class="field">
+              <label for="orderPlant">Source Plant</label>
+              <select class="input-box" id="orderPlant">
+                <option value="Plant A">Plant A</option>
+                <option value="Plant B">Plant B</option>
+                <option value="Plant C">Plant C</option>
+                <option value="Plant D">Plant D</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="field">
+              <label for="orderRateType">Movement Type</label>
+              <select class="input-box" id="orderRateType">
+                <option value="Truck Restock">Truck Restock</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="orderUnitPrice">Unit Wholesale Cost (₱/Block)</label>
+              <input class="input-box readonly-field" id="orderUnitPrice" type="number" value="220" readonly tabindex="-1">
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <span>Batch Cost</span>
+            <span id="orderTotalDisplay">₱0.00</span>
+          </div>
+
+          <div class="order-btns">
+            <button class="btn-outline" id="cancelOrderBtn" type="button">CANCEL</button>
+            <button class="btn-blue" id="saveOrderBtn" type="button">CONFIRM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-audit">
+    <div class="page-wrap">
+      <div class="audit-sheet">
+        <div class="audit-date-head" id="auditDateHeader">01/31/2026</div>
+
+        <div class="audit-batches-grid" id="auditBatchesGrid"></div>
+
+        <div class="audit-expected-retail">
+          <span class="er-label">Expected Retail (TY)</span>
+          <span class="er-value" id="auditExpectedRetail">41,390</span>
+        </div>
+
+        <hr class="audit-divider">
+
+        <div class="audit-form-rows">
+          <div class="audit-row">
+            <div class="audit-row-label">Ending Stock (TY):</div>
+            <div class="audit-row-control ending-control">
+              <input class="audit-input sm" id="auditEndingBlocks" type="number" min="0" placeholder="0" value="">
+              <span class="unit-text">Blocks + ₱</span>
+              <input class="audit-input sm" id="auditEndingPeso" type="number" min="0" placeholder="0" value="">
+            </div>
+          </div>
+
+          <div class="audit-row header-row">
+            <div class="audit-row-label">Operational Expenses (G):</div>
+            <div class="audit-row-value" id="auditOpExpTotal">₱0.00</div>
+          </div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Gas:</div>
+            <div class="audit-row-control">
+              <input class="audit-input" id="auditGas" type="number" min="0" placeholder="0" value="">
+            </div>
+          </div>
+
+          <div class="audit-row labor-toggle-row" id="laborToggleRow">
+            <div class="audit-row-label">Laborers:</div>
+            <div class="audit-row-control labor-header-control">
+              <span class="chevron-icon" id="laborChevron">&#8964;</span>
+              <span class="audit-row-value" id="auditLaborTotal">₱0.00</span>
+            </div>
+          </div>
+
+          <div id="laborersListContainer"></div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Water:</div>
+            <div class="audit-row-control">
+              <input class="audit-input" id="auditWater" type="number" min="0" placeholder="0" value="">
+            </div>
+          </div>
+
+          <div id="extraOpExpensesContainer"></div>
+
+          <div class="audit-plus-row">
+            <button class="circle-plus-btn" id="addOpExpenseBtn" type="button" title="Add Operational Expense">+ ADD EXPENSE</button>
+          </div>
+
+          <div class="audit-row header-row section-gap">
+            <div class="audit-row-label">Non-Operational Expenses (NG):</div>
+            <div class="audit-row-value" id="auditNonOpTotal">₱0.00</div>
+          </div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Consumed Ice / Ice Loss (Y):</div>
+            <div class="audit-row-control">
+              <input class="audit-input" id="auditIceLoss" type="number" min="0" placeholder="0" value="">
+            </div>
+          </div>
+
+          <div id="extraNonOpContainer"></div>
+
+          <div class="audit-plus-row">
+            <button class="circle-plus-btn" id="addNonOpBtn" type="button" title="Add Non-Operational Expense">+ ADD LOSS</button>
+          </div>
+
+          <div class="audit-row header-row section-gap">
+            <div class="audit-row-label">Cash Reconciliation:</div>
+            <div class="audit-row-value"></div>
+          </div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Cash Remittance (CK):</div>
+            <div class="audit-row-control">
+              <input class="audit-input" id="auditCashRemittance" type="number" min="0" placeholder="0" value="">
+            </div>
+          </div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Reinvestment:</div>
+            <div class="audit-row-value" id="auditReinvestmentDisplay">₱13,200.00</div>
+          </div>
+
+          <div class="audit-row">
+            <div class="audit-row-label">Equity:</div>
+            <div class="audit-row-value" id="auditEquityDisplay">₱28,190.00</div>
+          </div>
+        </div>
+
+        <hr class="audit-divider">
+
+        <div class="audit-summary-footer">
+          <div class="summary-eq-line">
+            <span class="sum-title">EXPECTED CASH IN DRAWER</span>
+            <span class="sum-amount" id="auditExpectedCashDisplay">TOTAL ₱12,336.00</span>
+          </div>
+          <div class="summary-eq-line">
+            <span class="sum-title">CASH REMITTED</span>
+            <span class="sum-amount" id="auditCashRemittedDisplay">TOTAL ₱12,336.00</span>
+          </div>
+
+          <div class="audit-status-line" id="auditStatusLine">
+            Status: BALANCED, ₱0.00 Difference
+          </div>
+
+          <div class="audit-footer-btns">
+            <button class="btn-outline" id="auditCancelBtn" type="button">CANCEL</button>
+            <button class="btn-blue" id="submitAuditBtn" type="button">SUBMIT AUDIT</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-history">
+    <div class="page-wrap">
+      <div class="table-box history-outer-box">
+        <table class="data-table history-ledger-table">
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>GROSS RETAIL SALES</th>
+              <th>TOTAL EXPENSES</th>
+              <th>NET PROFIT</th>
+              <th>CASH REMITTED</th>
+              <th>ENDING INVENTORY</th>
+              <th>AUDIT STATUS</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-inventory">
+    <div class="page-wrap">
+      <div class="table-box">
+        <table class="data-table inventory-ledger-table">
+          <thead>
+            <tr>
+              <th>DATE &amp; TIME</th>
+              <th>MOVEMENT TYPE</th>
+              <th>QUANTITY</th>
+              <th>UNIT WHOLESALE COST</th>
+              <th>BATCH COST</th>
+              <th>REMAINING STOCK</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal-card">
+      <div class="section-head modal-head">
+        <span id="modalTitle">Audit Details</span>
+        <button class="text-link" id="closeModalBtn" type="button">CLOSE</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="notice-bar" id="toastNotification"></div>
+
+  <script>
+    (function () {
+      const plantRates = {
+        'Plant A': { wholesale: 220, retail: 330 },
+        'Plant B': { wholesale: 212.5, retail: 320 },
+        'Plant C': { wholesale: 215, retail: 325 },
+        'Plant D': { wholesale: 225, retail: 335 }
+      };
+
+      const periodOffsets = {
+        TODAY: { profit: 0, expense: 0 },
+        WEEKLY: { profit: 112450, expense: 14800 },
+        MONTHLY: { profit: 486200, expense: 61450 },
+        YEARLY: { profit: 5840000, expense: 738900 }
+      };
+
+      const state = {
+        currentRoute: 'login',
+        activePeriod: 'TODAY',
+        laborExpanded: true,
+        auditBatches: [
+          {
+            id: 'opening',
+            title: 'Opening Stock',
+            plant: 'Plant B',
+            blocks: 69,
+            extraPeso: 110,
+            sellWholesale: plantRates['Plant B'].wholesale,
+            sellRetail: plantRates['Plant B'].retail,
+            confirmed: true
+          },
+          {
+            id: 'order-1',
+            title: 'Order 1',
+            plant: 'Plant A',
+            blocks: 60,
+            extraPeso: 0,
+            sellWholesale: plantRates['Plant A'].wholesale,
+            sellRetail: plantRates['Plant A'].retail,
+            confirmed: true
+          }
+        ],
+        endingBlocks: '',
+        endingPeso: '',
+        gas: '',
+        laborers: [
+          { name: 'Laborer A', amount: '' },
+          { name: 'Laborer B', amount: '' },
+          { name: 'Laborer C', amount: '' }
+        ],
+        water: '',
+        extraOpExpenses: [],
+        iceLoss: '',
+        extraNonOp: [],
+        cashRemittance: '',
+        history: [
+          {
+            id: 'AUD-101',
+            date: '01/30/2026',
+            grossSales: 39800,
+            totalExpenses: 2100,
+            netProfit: 24500,
+            cashRemitted: 24500,
+            endingInventory: '69 Blocks + ₱110',
+            status: 'BALANCED',
+            difference: 0,
+            notes: 'Standard full shift delivery.'
+          },
+          {
+            id: 'AUD-100',
+            date: '01/29/2026',
+            grossSales: 42150,
+            totalExpenses: 2450,
+            netProfit: 26500,
+            cashRemitted: 26350,
+            endingInventory: '54 Blocks + ₱0',
+            status: 'SHORTAGE',
+            difference: -150,
+            notes: 'Minor melt variance on afternoon route.'
+          }
+        ],
+        inventoryLedger: [
+          {
+            datetime: '01/31/2026 05:30 AM',
+            type: 'Opening Stock (Plant B)',
+            qty: '+69 Blocks + ₱110',
+            unitCost: 212.5,
+            batchCost: 14772.5,
+            remaining: '69 Blocks + ₱110'
+          },
+          {
+            datetime: '01/31/2026 07:15 AM',
+            type: 'Truck Restock (Plant A)',
+            qty: '+60 Blocks',
+            unitCost: 220,
+            batchCost: 13200,
+            remaining: '129 Blocks + ₱110'
+          }
+        ]
+      };
+
+      function formatCurrency(val) {
+        const num = Number(val) || 0;
+        return '₱' + num.toLocaleString('en-PH', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => toast.classList.remove('show'), 2800);
+      }
+
+      function navigate(route) {
+        state.currentRoute = route;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + route);
+        if (target) target.classList.add('active');
+
+        const navbar = document.getElementById('topNavbar');
+        if (route === 'login' || route === 'forgot') {
+          navbar.style.display = 'none';
+        } else {
+          navbar.style.display = 'block';
+        }
+
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.route === route);
+        });
+
+        if (route === 'home') renderHome();
+        if (route === 'audit') renderAudit();
+        if (route === 'history') renderHistory();
+        if (route === 'inventory') renderInventory();
+      }
+
+      function calculateAudit() {
+        let expectedRetail = 0;
+        let totalBlocks = 0;
+
+        state.auditBatches.forEach(batch => {
+          const avgPrice = ((Number(batch.sellWholesale) || 0) + (Number(batch.sellRetail) || 0)) / 2;
+          expectedRetail += (Number(batch.blocks) || 0) * avgPrice + (Number(batch.extraPeso) || 0);
+          totalBlocks += Number(batch.blocks) || 0;
+        });
+
+        const avgUnitRetail = totalBlocks > 0 ? expectedRetail / totalBlocks : 310;
+        const endBlocks = Number(state.endingBlocks) || 0;
+        const endPeso = Number(state.endingPeso) || 0;
+        const endingValue = endBlocks * avgUnitRetail + endPeso;
+
+        const grossRetailSales = Math.max(0, expectedRetail - endingValue);
+
+        const laborTotal = state.laborers.reduce((sum, l) => sum + (Number(l.amount) || 0), 0);
+        const extraOpTotal = state.extraOpExpenses.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const opExpenses = (Number(state.gas) || 0) + laborTotal + (Number(state.water) || 0) + extraOpTotal;
+
+        const extraNonOpTotal = state.extraNonOp.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+        const nonOpExpenses = (Number(state.iceLoss) || 0) + extraNonOpTotal;
+
+        const totalExpenses = opExpenses + nonOpExpenses;
+
+        const reinvestment = state.auditBatches
+          .filter(b => b.id !== 'opening')
+          .reduce((sum, b) => sum + ((Number(b.blocks) || 0) * (plantRates[b.plant]?.wholesale || 220)), 0);
+
+        const expectedCash = Math.max(0, grossRetailSales - totalExpenses - reinvestment);
+        const cashRemitted = Number(state.cashRemittance) || 0;
+        const difference = cashRemitted - expectedCash;
+        const equity = grossRetailSales - totalExpenses - reinvestment;
+
+        let status = 'BALANCED';
+        if (difference < -0.009) status = 'SHORTAGE';
+        else if (difference > 0.009) status = 'OVERAGE';
+
+        return {
+          expectedRetail,
+          endingValue,
+          grossRetailSales,
+          laborTotal,
+          opExpenses,
+          nonOpExpenses,
+          totalExpenses,
+          reinvestment,
+          expectedCash,
+          cashRemitted,
+          difference,
+          equity,
+          status
+        };
+      }
+
+      function renderHome() {
+        const audit = calculateAudit();
+        const offset = periodOffsets[state.activePeriod] || { profit: 0, expense: 0 };
+        document.getElementById('homeProfitDisplay').textContent = formatCurrency(audit.equity + offset.profit);
+        document.getElementById('homeExpenseDisplay').textContent = formatCurrency(audit.totalExpenses + offset.expense);
+      }
+
+      function renderAudit() {
+        const grid = document.getElementById('auditBatchesGrid');
+        grid.innerHTML = state.auditBatches.map((batch, idx) => {
+          const stockLabel = batch.extraPeso > 0
+            ? `${batch.blocks} Blocks + ₱${batch.extraPeso}`
+            : `${batch.blocks} Blocks`;
+
+          return `
+            <div class="batch-card-wrap">
+              <div class="batch-card-top">
+                <select class="plant-select" data-batch-plant="${idx}">
+                  ${Object.keys(plantRates).map(p => `<option value="${p}" ${batch.plant === p ? 'selected' : ''}>${p}</option>`).join('')}
+                </select>
+                <div class="batch-status-icons">
+                  <button class="icon-circle red" type="button" data-remove-batch="${idx}" title="Remove Batch">&times;</button>
+                  <button class="icon-circle green" type="button" title="Verified">&#10003;</button>
+                </div>
+              </div>
+              <div class="batch-card-body">
+                <div class="batch-price-row">
+                  <span>Sell Price per Block (Wholesale)</span>
+                  <input class="audit-input sm" type="number" step="0.5" data-batch-wholesale="${idx}" value="${batch.sellWholesale}">
+                </div>
+                <div class="batch-price-row">
+                  <span>Sell Price Per Block (Retail)</span>
+                  <input class="audit-input sm" type="number" step="0.5" data-batch-retail="${idx}" value="${batch.sellRetail}">
+                </div>
+                <div class="batch-card-foot">
+                  <span class="batch-title">${batch.title.toUpperCase()}</span>
+                  <span class="batch-stock">${stockLabel}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const calc = calculateAudit();
+        document.getElementById('auditExpectedRetail').textContent = Math.round(calc.expectedRetail).toLocaleString('en-PH');
+        document.getElementById('auditOpExpTotal').textContent = formatCurrency(calc.opExpenses);
+        document.getElementById('auditLaborTotal').textContent = formatCurrency(calc.laborTotal);
+        document.getElementById('auditNonOpTotal').textContent = formatCurrency(calc.nonOpExpenses);
+        document.getElementById('auditReinvestmentDisplay').textContent = formatCurrency(calc.reinvestment);
+        document.getElementById('auditEquityDisplay').textContent = formatCurrency(calc.equity);
+        document.getElementById('auditExpectedCashDisplay').textContent = 'TOTAL ' + formatCurrency(calc.expectedCash);
+        document.getElementById('auditCashRemittedDisplay').textContent = 'TOTAL ' + formatCurrency(calc.cashRemitted);
+
+        const statusLine = document.getElementById('auditStatusLine');
+        const absDiff = formatCurrency(Math.abs(calc.difference));
+        statusLine.textContent = `Status: ${calc.status}, ${absDiff} Difference`;
+        statusLine.className = 'audit-status-line ' + calc.status.toLowerCase();
+
+        const laborContainer = document.getElementById('laborersListContainer');
+        const chevron = document.getElementById('laborChevron');
+        if (state.laborExpanded) {
+          chevron.innerHTML = '&#8964;';
+          laborContainer.innerHTML = state.laborers.map((lab, i) => `
+            <div class="audit-row sub-row">
+              <div class="audit-row-label">${lab.name}:</div>
+              <div class="audit-row-control">
+                <input class="audit-input" type="number" min="0" placeholder="0" data-labor-idx="${i}" value="${lab.amount}">
+              </div>
+            </div>
+          `).join('');
+        } else {
+          chevron.innerHTML = '&#8250;';
+          laborContainer.innerHTML = '';
+        }
+
+        const extraOpEl = document.getElementById('extraOpExpensesContainer');
+        extraOpEl.innerHTML = state.extraOpExpenses.map((item, i) => `
+          <div class="audit-row sub-row">
+            <div class="audit-row-label">
+              <input class="audit-input text-left" type="text" placeholder="Expense label" data-extra-op-name="${i}" value="${item.name}">
+            </div>
+            <div class="audit-row-control">
+              <input class="audit-input" type="number" min="0" placeholder="0" data-extra-op-amt="${i}" value="${item.amount}">
+            </div>
+          </div>
+        `).join('');
+
+        const extraNonOpEl = document.getElementById('extraNonOpContainer');
+        extraNonOpEl.innerHTML = state.extraNonOp.map((item, i) => `
+          <div class="audit-row sub-row">
+            <div class="audit-row-label">
+              <input class="audit-input text-left" type="text" placeholder="Loss label" data-extra-nonop-name="${i}" value="${item.name}">
+            </div>
+            <div class="audit-row-control">
+              <input class="audit-input" type="number" min="0" placeholder="0" data-extra-nonop-amt="${i}" value="${item.amount}">
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderHistory() {
+        const tbody = document.getElementById('historyTableBody');
+        tbody.innerHTML = state.history.map((row, idx) => `
+          <tr data-history-idx="${idx}" style="cursor: pointer;">
+            <td><strong>${row.date}</strong></td>
+            <td>${formatCurrency(row.grossSales)}</td>
+            <td>${formatCurrency(row.totalExpenses)}</td>
+            <td><strong>${formatCurrency(row.netProfit)}</strong></td>
+            <td>${formatCurrency(row.cashRemitted)}</td>
+            <td>${row.endingInventory}</td>
+            <td><span class="status-pill ${row.status.toLowerCase()}">${row.status}</span></td>
+          </tr>
+        `).join('');
+      }
+
+      function renderInventory() {
+        const tbody = document.getElementById('inventoryTableBody');
+        tbody.innerHTML = state.inventoryLedger.map(item => `
+          <tr>
+            <td>${item.datetime}</td>
+            <td><strong>${item.type}</strong></td>
+            <td>${item.qty}</td>
+            <td>${formatCurrency(item.unitCost)}</td>
+            <td>${formatCurrency(item.batchCost)}</td>
+            <td><strong>${item.remaining}</strong></td>
+          </tr>
+        `).join('');
+      }
+
+      function updateOrderPreview() {
+        const qty = Number(document.getElementById('orderQuantity').value) || 0;
+        const unitCost = Number(document.getElementById('orderUnitPrice').value) || 0;
+        document.getElementById('orderTotalDisplay').textContent = formatCurrency(qty * unitCost);
+      }
+
+      function syncOrderPlantPrice() {
+        const plantName = document.getElementById('orderPlant').value;
+        const defaultCost = plantRates[plantName]?.wholesale || 220;
+        document.getElementById('orderUnitPrice').value = defaultCost;
+        updateOrderPreview();
+      }
+
+      function appendStockRestock(plantName, qty, unitCost) {
+        const currentTotalBlocks = state.auditBatches.reduce((sum, b) => sum + (Number(b.blocks) || 0), 0);
+        const openingPeso = state.auditBatches[0]?.extraPeso || 0;
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+
+        state.inventoryLedger.unshift({
+          datetime: `01/31/2026 ${timeStr}`,
+          type: `Truck Restock (${plantName})`,
+          qty: `+${qty} Blocks`,
+          unitCost: unitCost,
+          batchCost: qty * unitCost,
+          remaining: `${currentTotalBlocks} Blocks${openingPeso > 0 ? ' + ₱' + openingPeso : ''}`
+        });
+      }
+
+      // Navigation & Auth Listeners
+      document.getElementById('loginSubmitBtn').addEventListener('click', () => {
+        navigate('home');
+        showToast('Logged in to Shift 1');
+      });
+
+      document.getElementById('forgotLinkBtn').addEventListener('click', () => navigate('forgot'));
+      document.getElementById('backToLoginBtn').addEventListener('click', () => navigate('login'));
+      document.getElementById('sendResetBtn').addEventListener('click', () => {
+        showToast('Password reset link sent.');
+        navigate('login');
+      });
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        navigate('login');
+        showToast('Signed out');
+      });
+
+      document.getElementById('brandHomeLink').addEventListener('click', () => navigate('home'));
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => navigate(btn.dataset.route));
+      });
+
+      document.getElementById('periodTabs').addEventListener('click', e => {
+        if (e.target.dataset.period) {
+          state.activePeriod = e.target.dataset.period;
+          document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+          e.target.classList.add('active');
+          renderHome();
+        }
+      });
+
+      // Order Listeners
+      document.getElementById('openNewOrderBtn').addEventListener('click', () => {
+        document.getElementById('orderQuantity').value = '';
+        syncOrderPlantPrice();
+        navigate('order');
+      });
+
+      document.getElementById('cancelOrderBtn').addEventListener('click', () => navigate('home'));
+      document.getElementById('orderPlant').addEventListener('change', syncOrderPlantPrice);
+      document.getElementById('orderQuantity').addEventListener('input', updateOrderPreview);
+
+      document.getElementById('saveOrderBtn').addEventListener('click', () => {
+        const qty = Number(document.getElementById('orderQuantity').value) || 0;
+        if (qty <= 0) {
+          showToast('Please enter a valid block quantity.');
+          return;
+        }
+
+        const plantName = document.getElementById('orderPlant').value;
+        const rates = plantRates[plantName] || { wholesale: 220, retail: 330 };
+        const unitCost = rates.wholesale;
+
+        const orderNumber = state.auditBatches.length;
+        state.auditBatches.push({
+          id: 'order-' + (orderNumber + 1),
+          title: 'Order ' + orderNumber,
+          plant: plantName,
+          blocks: qty,
+          extraPeso: 0,
+          sellWholesale: rates.wholesale,
+          sellRetail: rates.retail,
+          confirmed: true
+        });
+
+        appendStockRestock(plantName, qty, unitCost);
+        showToast(`Logged +${qty} blocks from ${plantName}`);
+        navigate('audit');
+      });
+
+      // Audit Listeners
+      document.getElementById('auditBatchesGrid').addEventListener('change', e => {
+        if (e.target.dataset.batchPlant !== undefined) {
+          const idx = parseInt(e.target.dataset.batchPlant, 10);
+          const selectedPlant = e.target.value;
+          const rates = plantRates[selectedPlant] || { wholesale: 220, retail: 330 };
+          state.auditBatches[idx].plant = selectedPlant;
+          state.auditBatches[idx].sellWholesale = rates.wholesale;
+          state.auditBatches[idx].sellRetail = rates.retail;
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('auditBatchesGrid').addEventListener('input', e => {
+        if (e.target.dataset.batchWholesale !== undefined) {
+          const idx = parseInt(e.target.dataset.batchWholesale, 10);
+          state.auditBatches[idx].sellWholesale = e.target.value;
+          renderAudit();
+          renderHome();
+        }
+        if (e.target.dataset.batchRetail !== undefined) {
+          const idx = parseInt(e.target.dataset.batchRetail, 10);
+          state.auditBatches[idx].sellRetail = e.target.value;
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('auditBatchesGrid').addEventListener('click', e => {
+        if (e.target.dataset.removeBatch !== undefined) {
+          const idx = parseInt(e.target.dataset.removeBatch, 10);
+          if (state.auditBatches.length <= 1) {
+            showToast('At least one stock batch is required.');
+            return;
+          }
+          state.auditBatches.splice(idx, 1);
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('auditEndingBlocks').addEventListener('input', e => {
+        state.endingBlocks = e.target.value;
+        renderAudit();
+        renderHome();
+      });
+
+      document.getElementById('auditEndingPeso').addEventListener('input', e => {
+        state.endingPeso = e.target.value;
+        renderAudit();
+        renderHome();
+      });
+
+      document.getElementById('auditGas').addEventListener('input', e => {
+        state.gas = e.target.value;
+        renderAudit();
+        renderHome();
+      });
+
+      document.getElementById('auditWater').addEventListener('input', e => {
+        state.water = e.target.value;
+        renderAudit();
+        renderHome();
+      });
+
+      document.getElementById('auditIceLoss').addEventListener('input', e => {
+        state.iceLoss = e.target.value;
+        renderAudit();
+        renderHome();
+      });
+
+      document.getElementById('auditCashRemittance').addEventListener('input', e => {
+        state.cashRemittance = e.target.value;
+        renderAudit();
+      });
+
+      document.getElementById('laborToggleRow').addEventListener('click', () => {
+        state.laborExpanded = !state.laborExpanded;
+        renderAudit();
+      });
+
+      document.getElementById('laborersListContainer').addEventListener('input', e => {
+        if (e.target.dataset.laborIdx !== undefined) {
+          const idx = parseInt(e.target.dataset.laborIdx, 10);
+          state.laborers[idx].amount = e.target.value;
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('addOpExpenseBtn').addEventListener('click', () => {
+        state.extraOpExpenses.push({ name: 'Misc Expense', amount: '' });
+        renderAudit();
+      });
+
+      document.getElementById('extraOpExpensesContainer').addEventListener('input', e => {
+        if (e.target.dataset.extraOpName !== undefined) {
+          const idx = parseInt(e.target.dataset.extraOpName, 10);
+          state.extraOpExpenses[idx].name = e.target.value;
+        }
+        if (e.target.dataset.extraOpAmt !== undefined) {
+          const idx = parseInt(e.target.dataset.extraOpAmt, 10);
+          state.extraOpExpenses[idx].amount = e.target.value;
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('addNonOpBtn').addEventListener('click', () => {
+        state.extraNonOp.push({ name: 'Other Ice Loss', amount: '' });
+        renderAudit();
+      });
+
+      document.getElementById('extraNonOpContainer').addEventListener('input', e => {
+        if (e.target.dataset.extraNonopName !== undefined) {
+          const idx = parseInt(e.target.dataset.extraNonopName, 10);
+          state.extraNonOp[idx].name = e.target.value;
+        }
+        if (e.target.dataset.extraNonopAmt !== undefined) {
+          const idx = parseInt(e.target.dataset.extraNonopAmt, 10);
+          state.extraNonOp[idx].amount = e.target.value;
+          renderAudit();
+          renderHome();
+        }
+      });
+
+      document.getElementById('auditCancelBtn').addEventListener('click', () => navigate('home'));
+
+      document.getElementById('submitAuditBtn').addEventListener('click', () => {
+        const calc = calculateAudit();
+        const endBlocks = Number(state.endingBlocks) || 0;
+        const endPeso = Number(state.endingPeso) || 0;
+        const totalAvailableBlocks = state.auditBatches.reduce((sum, b) => sum + (Number(b.blocks) || 0), 0);
+        const soldBlocks = Math.max(0, totalAvailableBlocks - endBlocks);
+
+        state.history.unshift({
+          id: 'AUD-' + (102 + state.history.length),
+          date: '01/31/2026',
+          grossSales: calc.grossRetailSales,
+          totalExpenses: calc.totalExpenses,
+          netProfit: calc.equity,
+          cashRemitted: calc.cashRemitted,
+          endingInventory: `${endBlocks} Blocks + ₱${endPeso}`,
+          status: calc.status,
+          difference: calc.difference,
+          notes: `Reinvestment: ${formatCurrency(calc.reinvestment)} | Expected Cash: ${formatCurrency(calc.expectedCash)}`
+        });
+
+        state.inventoryLedger.unshift({
+          datetime: '01/31/2026 06:00 PM',
+          type: 'FIFO End-of-Day Shift Deduction',
+          qty: `-${soldBlocks} Blocks Sold`,
+          unitCost: 220,
+          batchCost: calc.grossRetailSales,
+          remaining: `${endBlocks} Blocks + ₱${endPeso}`
+        });
+
+        showToast('Shift Audit submitted & Inventory updated.');
+        navigate('inventory');
+      });
+
+      // History Modal
+      document.getElementById('historyTableBody').addEventListener('click', e => {
+        const tr = e.target.closest('tr[data-history-idx]');
+        if (!tr) return;
+        const item = state.history[parseInt(tr.dataset.historyIdx, 10)];
+        document.getElementById('modalTitle').textContent = `Audit Report — ${item.date}`;
+        document.getElementById('modalBody').innerHTML = `
+          <p style="margin-bottom:8px;"><strong>Gross Retail Sales:</strong> ${formatCurrency(item.grossSales)}</p>
+          <p style="margin-bottom:8px;"><strong>Total Expenses:</strong> ${formatCurrency(item.totalExpenses)}</p>
+          <p style="margin-bottom:8px;"><strong>Net Profit (Equity):</strong> ${formatCurrency(item.netProfit)}</p>
+          <p style="margin-bottom:8px;"><strong>Cash Remitted:</strong> ${formatCurrency(item.cashRemitted)}</p>
+          <p style="margin-bottom:8px;"><strong>Ending Inventory:</strong> ${item.endingInventory}</p>
+          <p style="margin-bottom:8px;"><strong>Audit Status:</strong> ${item.status} (${formatCurrency(item.difference)})</p>
+          <p style="color:#64748b;font-size:13px;">${item.notes}</p>
+        `;
+        document.getElementById('historyModal').classList.add('open');
+      });
+
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('historyModal').classList.remove('open');
+      });
+
+      // Initialize defaults
+      syncOrderPlantPrice();
+      renderAudit();
+      renderHome();
+    })();
+  </script>
+</body>
+</html>
